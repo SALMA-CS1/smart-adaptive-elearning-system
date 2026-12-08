@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add New Student</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>Add New Student</h1>
+        <p>Register a new student in the learning platform</p>
+    </header>
+
+    <main>
+
+        <h2>Student Information</h2>
+
+        <form method="POST">
+
+            <label>Student Name:</label>
+            <input type="text" name="student_name" required>
+
+            <br><br>
+
+            <label>Score:</label>
+            <input type="number" name="score" min="0" required>
+
+            <br><br>
+
+            <label>Learning Level:</label>
+
+            <select name="learning_level" required>
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Advanced">Advanced</option>
+            </select>
+
+            <br><br>
+
+            <button type="submit">Save Student</button>
+
+        </form>
+
+        <p>
+            <a href="/students">Back to Students</a>
+        </p>
+
+    </main>
+
+    <footer>
+        <p>Smart Adaptive E-Learning and Assessment System</p>
+    </footer>
+
+</body>
+</html>

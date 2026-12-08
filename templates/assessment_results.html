@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Assessment Results</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>Assessment Results</h1>
+        <p>View and monitor student assessment performance</p>
+    </header>
+
+    <main>
+
+        <h2>All Assessment Results</h2>
+
+        <table border="1" cellpadding="10" width="100%">
+
+            <tr>
+                <th>ID</th>
+                <th>Student Name</th>
+                <th>Quiz Name</th>
+                <th>Score</th>
+                <th>Learning Level</th>
+            </tr>
+
+            {% for result in results %}
+
+            <tr>
+                <td>{{ result[0] }}</td>
+                <td>{{ result[1] }}</td>
+                <td>{{ result[2] }}</td>
+                <td>{{ result[3] }}</td>
+                <td>{{ result[4] }}</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        {% if not results %}
+            <p>No assessment results available yet.</p>
+        {% endif %}
+
+        <p>
+            <a href="/">Back to Home</a>
+        </p>
+
+    </main>
+
+    <footer>
+        <p>Smart Adaptive E-Learning and Assessment System</p>
+    </footer>
+
+</body>
+</html>

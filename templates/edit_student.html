@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Student</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>Edit Student</h1>
+        <p>Update student information</p>
+    </header>
+
+    <main>
+
+        <h2>Student Information</h2>
+
+        <form method="POST">
+
+            <label>Student Name:</label>
+            <input type="text"
+                   name="student_name"
+                   value="{{ student[1] }}"
+                   required>
+
+            <br><br>
+
+            <label>Score:</label>
+            <input type="number"
+                   name="score"
+                   min="0"
+                   value="{{ student[2] }}"
+                   required>
+
+            <br><br>
+
+            <label>Learning Level:</label>
+
+            <select name="learning_level" required>
+                <option value="Beginner"
+                    {% if student[3] == "Beginner" %}selected{% endif %}>
+                    Beginner
+                </option>
+
+                <option value="Intermediate"
+                    {% if student[3] == "Intermediate" %}selected{% endif %}>
+                    Intermediate
+                </option>
+
+                <option value="Advanced"
+                    {% if student[3] == "Advanced" %}selected{% endif %}>
+                    Advanced
+                </option>
+            </select>
+
+            <br><br>
+
+            <button type="submit">Save Changes</button>
+
+        </form>
+
+        <p>
+            <a href="/students">Back to Students</a>
+        </p>
+
+    </main>
+
+    <footer>
+        <p>Smart Adaptive E-Learning and Assessment System</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Analytics</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <h1>Learning Analytics</h1>
+        <p>Analyze your assessment performance</p>
+
+        <div class="stats-container">
+
+            <div class="stat-card">
+                <h3>Total Assessments</h3>
+                <h2>{{ analytics.total_assessments }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>Average Score</h3>
+                <h2>{{ analytics.average_score }} / 2</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>Highest Score</h3>
+                <h2>{{ analytics.highest_score }} / 2</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>Lowest Score</h3>
+                <h2>{{ analytics.lowest_score }} / 2</h2>
+            </div>
+
+        </div>
+
+        <div class="stat-card">
+            <h3>Average Performance</h3>
+            <h2>{{ "%.2f"|format(average_performance) }}%</h2>
+
+            <div class="progress-bar">
+                <div class="progress-fill"
+                     style="width: {{ average_performance }}%;">
+                </div>
+            </div>
+        </div>
+
+        <br>
+
+        <a href="{{ url_for('learning_progress') }}">
+            View Learning Progress
+        </a>
+
+        <br><br>
+<a href="{{ url_for('home') }}">
+    
+
+            Return to Dashboard
+        </a>
+
+    </div>
+
+</body>
+</html>

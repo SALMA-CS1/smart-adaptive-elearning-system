@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Adaptive E-Learning</title>
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <header>
+        <h1>Smart Adaptive E-Learning</h1>
+        <p>Personalized Learning for Every Student</p>
+    </header>
+
+    <main>
+
+        <h2>Welcome to Our Smart Learning Platform!</h2>
+<button id="welcomeBtn">Start Learning</button>
+
+<p id="welcomeMessage"></p>
+
+        <p>
+            Learn at your own pace with personalized lessons,
+            adaptive assessments, and intelligent recommendations.
+        </p>
+<p>
+    <a href="{{ url_for('assessment_results') }}">
+        View Assessment Results
+    </a>
+</p>
+<p>
+    <a href="{{ url_for('students') }}">
+        Student Management
+    </a>
+</p>
+<p>
+    <a href="{{ url_for('add_student_form') }}">
+        Add New Student
+    </a>
+</p>
+        <h3>Our Main Services</h3>
+
+        <ul>
+<section id="learning-modules">
+
+    <h2>Learning Modules</h2>
+
+    <div class="module">
+        <h3>Python Programming</h3>
+        <p>Learn the basics of Python programming.</p>
+       <button onclick="explorePython()">Explore Module</button>
+
+<p id="pythonMessage"></p>
+    </div>
+
+    <div class="module">
+        <h3>Database Systems</h3>
+        <p>Understand databases and SQL fundamentals.</p>
+        <button onclick="exploreDatabase()">Explore Module</button>
+
+<p id="databaseMessage"></p>
+    </div>
+
+    <div class="module">
+        <h3>Web Development</h3>
+        <p>Learn HTML, CSS, and JavaScript.</p>
+        <button onclick="exploreWeb()">Explore Module</button>
+
+<p id="webMessage"></p>
+    </div>
+
+</section>
+<section id="assessment">
+
+    <h2>Adaptive Assessment</h2>
+
+    <p>Test your knowledge of Python programming.</p>
+
+    <button id="startQuizBtn">Start Python Quiz</button>
+
+    <div id="quizArea"></div>
+
+</section>
+            <li>Personalized Learning Paths</li>
+            <li>Adaptive Quizzes</li>
+            <li>Student Performance Analysis</li>
+            <li>Smart Learning Recommendations</li>
+        </ul>
+
+    </main>
+
+    <footer>
+        <p>Smart Adaptive E-Learning and Assessment System</p>
+    </footer>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+
+</html>
