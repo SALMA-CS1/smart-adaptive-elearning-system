@@ -1,4 +1,6 @@
 
+
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -14,296 +16,377 @@
 
 <body>
 
-    <div class="app-layout">
+<div class="app-layout">
 
-        <!-- Sidebar -->
-        <aside class="sidebar">
+    <!-- Sidebar -->
+    <aside class="sidebar">
 
-            <div class="brand">
-                <div class="brand-icon">E</div>
-                <div>
-                    <h2>Elevate</h2>
-                    <span>SMART LEARNING</span>
-                </div>
+        <div class="brand">
+            <div class="brand-icon">E</div>
+            <div>
+                <h2>Elevate</h2>
+                <span>SMART LEARNING</span>
+            </div>
+        </div>
+
+        <div class="sidebar-label">MAIN MENU</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="/" class="nav-link active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="#learning-modules" class="nav-link">
+                <span>▣</span> My Courses
+            </a>
+
+            <a href="#assessment" class="nav-link">
+                <span>✎</span> Assessments
+            </a>
+
+            {% if current_user.role in ["admin", "teacher"] %}
+            <a href="{{ url_for('assessment_results') }}"
+               class="nav-link">
+                <span>▤</span> Assessment Results
+            </a>
+            {% endif %}
+
+            <a href="{{ url_for('learning_progress') }}"
+               class="nav-link">
+                <span>↗</span> Learning Progress
+            </a>
+
+            <a href="{{ url_for('learning_analytics') }}"
+               class="nav-link">
+                <span>📊</span> Learning Analytics
+            </a>
+
+            <a href="{{ url_for('rewards') }}"
+               class="nav-link">
+                <span>🏆</span> Rewards
+            </a>
+
+        </nav>
+
+        {% if current_user.role in ["admin", "teacher"] %}
+
+        <div class="sidebar-label">MANAGEMENT</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="{{ url_for('students') }}"
+               class="nav-link">
+                <span>♙</span> Students
+            </a>
+
+            <a href="{{ url_for('add_student_form') }}"
+               class="nav-link">
+                <span>＋</span> Add Student
+            </a>
+
+            <a href="{{ url_for('courses') }}"
+               class="nav-link">
+                <span>▣</span> Manage Courses
+            </a>
+
+        </nav>
+
+        {% endif %}
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-help">
+                <h3>Keep learning!</h3>
+                <p>Every small step brings you closer to your goals.</p>
             </div>
 
-            <div class="sidebar-label">MAIN MENU</div>
+            <p class="sidebar-version">
+                Elevate Learning Platform
+            </p>
 
-            <nav class="sidebar-nav">
+        </div>
 
-                <a href="/" class="nav-link active">
-                    <span>▦</span> Dashboard
-                </a>
+    </aside>
 
-                <a href="#learning-modules" class="nav-link">
-                    <span>▣</span> My Courses
-                </a>
 
-                <a href="#assessment" class="nav-link">
-                    <span>✎</span> Assessments
-                </a>
+    <!-- Main Content -->
+    <main class="main-content">
 
-                <a href="{{ url_for('assessment_results') }}"
-                   class="nav-link">
-                    <span>▤</span> My Results
-                </a>
-<a href="{{ url_for('learning_progress') }}" class="nav-link"><span>↗</span> Learning Progress</a>
-<a href="{{ url_for('learning_analytics') }}" class="nav-link">
-    <span>📊</span> Learning Analytics
-</a>
-<a href="{{ url_for('rewards') }}" class="nav-link">
-    <span>🏆</span> Rewards
-</a>
-            </nav>
+        <!-- Top Navigation -->
+        <header class="topbar">
 
-            <div class="sidebar-label">MANAGEMENT</div>
+            <div>
+                <p class="breadcrumb">Learning Space / Dashboard</p>
 
-            <nav class="sidebar-nav">
-
-                <a href="{{ url_for('students') }}" class="nav-link">
-                    <span>♙</span> Students
-                </a>
-
-                <a href="{{ url_for('add_student_form') }}"
-                   class="nav-link">
-                    <span>＋</span> Add Student
-                </a>
-
-            </nav>
-
-            <div class="sidebar-bottom">
-                <div class="sidebar-help">
-                    <h3>Keep learning!</h3>
-                    <p>Every small step brings you closer to your goals.</p>
-                </div>
-
-                <p class="sidebar-version">Elevate Learning Platform</p>
+                <h2>
+                    {% if current_user.role == "student" %}
+                        Student Dashboard
+                    {% elif current_user.role == "teacher" %}
+                        Teacher Dashboard
+                    {% else %}
+                        Admin Dashboard
+                    {% endif %}
+                </h2>
             </div>
 
-        </aside>
+            <div class="topbar-right">
 
-
-        <!-- Main Content -->
-        <main class="main-content">
-
-            <!-- Top Navigation -->
-            <header class="topbar">
+                <div class="status-indicator">
+                    <span class="status-dot"></span>
+                    Learning Environment
+                </div>
 
                 <div>
-                    <p class="breadcrumb">Learning Space / Dashboard</p>
-                    <h2>Student Dashboard</h2>
+                    <strong>{{ current_user.full_name }}</strong>
+                    <small>{{ current_user.role|capitalize }}</small>
                 </div>
 
-                <div class="topbar-right">
-                    <div class="status-indicator">
-                        <span class="status-dot"></span>
-                        Learning Environment
-                    </div>
-
-                    <div class="profile-avatar">S</div>
+                <div class="profile-avatar">
+                    {{ current_user.full_name[0]|upper }}
                 </div>
 
-            </header>
+                <form method="POST"
+                      action="{{ url_for('logout') }}">
 
-
-            <!-- Welcome Section -->
-            <section class="welcome-section">
-
-                <div class="welcome-content">
-
-                    <span class="welcome-tag">YOUR PERSONAL LEARNING SPACE</span>
-
-                    <h1>Learn smarter.<br>Grow further.</h1>
-
-                    <p>
-                        Welcome to Elevate! Explore your courses,
-                        improve your skills, and discover your learning potential.
-                    </p>
-
-                    <button id="welcomeBtn" class="primary-button">
-                        Start Learning <span>→</span>
+                    <button type="submit" class="course-button">
+                        Logout
                     </button>
 
-                    <p id="welcomeMessage" class="welcome-message"></p>
+                </form>
 
+            </div>
+
+        </header>
+
+
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+
+            <div class="welcome-content">
+
+                <span class="welcome-tag">
+                    YOUR PERSONAL LEARNING SPACE
+                </span>
+
+                <h1>Learn smarter.<br>Grow further.</h1>
+
+                <p>
+                    Welcome, {{ current_user.full_name }}!
+                    Explore your courses, improve your skills,
+                    and discover your learning potential.
+                </p>
+
+                <a href="#learning-modules"
+                   class="primary-button">
+                    Start Learning →
+                </a>
+
+            </div>
+
+            <div class="welcome-visual">
+
+                <div class="visual-circle">
+                    <div class="visual-symbol">✦</div>
                 </div>
 
-                <div class="welcome-visual">
-                    <div class="visual-circle">
-                        <div class="visual-symbol">✦</div>
-                    </div>
-
-                    <div class="floating-card">
-                        <span>YOUR JOURNEY</span>
-                        <strong>Starts Here</strong>
-                    </div>
+                <div class="floating-card">
+                    <span>YOUR JOURNEY</span>
+                    <strong>Starts Here</strong>
                 </div>
 
-            </section>
+            </div>
+
+        </section>
 
 
-            <!-- Statistics -->
-            <section class="stats-grid">
+        <!-- Statistics -->
+        <section class="stats-grid">
 
-                <div class="stat-card">
-                    <div class="stat-icon purple">▣</div>
-                    <p>Available Courses</p>
-                    <h2>03</h2>
-                    <span>Explore your learning paths</span>
-                </div>
+            <div class="stat-card">
+                <div class="stat-icon purple">▣</div>
+                <p>Available Courses</p>
+                <h2>{{ courses|length }}</h2>
+                <span>Explore your learning paths</span>
+            </div>
 
-                <div class="stat-card">
-                    <div class="stat-icon blue">✎</div>
-                    <p>Assessment System</p>
-                    <h2>Active</h2>
-                    <span>Test your knowledge</span>
-                </div>
+            <div class="stat-card">
+                <div class="stat-icon blue">✎</div>
+                <p>Assessment System</p>
+                <h2>Active</h2>
+                <span>Test your knowledge</span>
+            </div>
 
-                <div class="stat-card">
-                    <div class="stat-icon orange">↗</div>
-                    <p>Learning Experience</p>
-                    <h2>Personalized</h2>
-                    <span>Learn at your own pace</span>
-                </div>
+            <div class="stat-card">
+                <div class="stat-icon orange">↗</div>
+                <p>Learning Experience</p>
+                <h2>Personalized</h2>
+                <span>Learn at your own pace</span>
+            </div>
 
-            </section>
-
-
-            <!-- Courses -->
-            <section id="learning-modules" class="content-section">
-
-                <div class="section-heading">
-                    <div>
-                        <span class="section-tag">CONTINUE YOUR JOURNEY</span>
-                        <h2>Explore Learning Modules</h2>
-                        <p>Build your knowledge with our learning modules.</p>
-                    </div>
-
-                    <span class="course-count">03 MODULES</span>
-                </div>
+        </section>
 
 
-                <div class="course-grid">
+        <!-- Dynamic Courses -->
+        <section id="learning-modules" class="content-section">
 
-                    <article class="course-card">
+            <div class="section-heading">
 
-                        <div class="course-cover python-cover">
-                            <span class="course-category">PROGRAMMING</span>
-                            <div class="course-symbol">Py</div>
-                        </div>
+                <div>
+                    <span class="section-tag">
+                        CONTINUE YOUR JOURNEY
+                    </span>
 
-                        <div class="course-info">
-                            <span class="course-level">BEGINNER FRIENDLY</span>
-                            <h3>Python Programming</h3>
-                            <p>
-                                Discover programming fundamentals,
-                                functions, and problem solving.
-                            </p>
-
-                            <a href="{{ url_for('python_course') }}" class="course-button">Explore Course →</a>
-                            <p id="pythonMessage" class="module-message"></p>
-                        </div>
-
-                    </article>
-
-
-                    <article class="course-card">
-
-                        <div class="course-cover database-cover">
-                            <span class="course-category">DATA TECHNOLOGY</span>
-                            <div class="course-symbol">DB</div>
-                        </div>
-
-                        <div class="course-info">
-                            <span class="course-level">FOUNDATION</span>
-                            <h3>Database Systems</h3>
-                            <p>
-                                Understand data organization,
-                                database concepts, and SQL.
-                            </p>
-
-                            <button onclick="exploreDatabase()"
-                                    class="course-button">
-                                Explore Course →
-                            </button>
-
-                            <p id="databaseMessage" class="module-message"></p>
-                        </div>
-
-                    </article>
-
-
-                    <article class="course-card">
-
-                        <div class="course-cover web-cover">
-                            <span class="course-category">WEB TECHNOLOGY</span>
-                            <div class="course-symbol">&lt;/&gt;</div>
-                        </div>
-
-                        <div class="course-info">
-                            <span class="course-level">PRACTICAL LEARNING</span>
-                            <h3>Web Development</h3>
-                            <p>
-                                Learn to build websites using
-                                HTML, CSS, and JavaScript.
-                            </p>
-
-                            <button onclick="exploreWeb()"
-                                    class="course-button">
-                                Explore Course →
-                            </button>
-
-                            <p id="webMessage" class="module-message"></p>
-                        </div>
-
-                    </article>
-
-                </div>
-
-            </section>
-
-
-            <!-- Assessment -->
-            <section id="assessment" class="assessment-section">
-
-                <div class="assessment-text">
-
-                    <span class="section-tag">TEST YOUR KNOWLEDGE</span>
-
-                    <h2>Adaptive Assessment</h2>
+                    <h2>Explore Learning Modules</h2>
 
                     <p>
-                        Evaluate your Python knowledge and receive
-                        personalized feedback based on your performance.
+                        Build your knowledge with our learning modules.
                     </p>
+                </div>
 
-                    <button id="startQuizBtn" class="primary-button">
-                        Start Python Quiz →
-                    </button>
+                <span class="course-count">
+                    {{ courses|length }} COURSES
+                </span>
+
+            </div>
+
+
+            <div class="course-grid">
+
+                {% for course in courses %}
+
+                <article class="course-card">
+
+                    <div class="course-cover python-cover">
+
+                        <span class="course-category">
+                            LEARNING MODULE
+                        </span>
+
+                        <div class="course-symbol">
+                            {{ loop.index }}
+                        </div>
+
+                    </div>
+
+                    <div class="course-info">
+
+                        <span class="course-level">
+                            ELEVATE COURSE
+                        </span>
+
+                        <h3>{{ course.title }}</h3>
+
+                        <p>
+                            {{ course.description or
+                               "Explore this course and develop your skills." }}
+                        </p>
+
+                        <a href="{{ url_for(
+                            'view_course',
+                            course_id=course.id
+                        ) }}"
+                           class="course-button">
+                            Open Course →
+                        </a>
+
+                        {% if current_user.role in ["admin", "teacher"] %}
+
+                        <a href="{{ url_for(
+                            'manage_lessons',
+                            course_id=course.id
+                        ) }}"
+                           class="course-button">
+                            Manage Lessons
+                        </a>
+
+                        {% endif %}
+
+                    </div>
+
+                </article>
+
+                {% else %}
+
+                <p>
+                    No courses are available yet.
+                    Please check again later.
+                </p>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+        <!-- Adaptive Assessment -->
+        <section id="assessment" class="assessment-section">
+
+            <div class="assessment-text">
+
+                <span class="section-tag">
+                    TEST YOUR KNOWLEDGE
+                </span>
+
+                <h2>Adaptive Assessment</h2>
+
+                <p>
+                    Evaluate your Python knowledge and receive
+                    personalized feedback based on your performance.
+                </p>
+
+                <div class="student-selection">
+
+                    <label for="studentSelect">
+                        Select Student:
+                    </label>
+
+                    <select id="studentSelect">
+                        <option value="">
+                            Loading students...
+                        </option>
+                    </select>
 
                 </div>
 
-                <div class="assessment-decoration">
-                    <div class="assessment-icon">✎</div>
-                    <span>LEARN • PRACTICE • IMPROVE</span>
-                </div>
+                <button id="startQuizBtn"
+                        class="primary-button"
+                        disabled>
+                    Start Python Quiz →
+                </button>
 
-                <div id="quizArea" class="quiz-area"></div>
+            </div>
 
-            </section>
+            <div class="assessment-decoration">
+
+                <div class="assessment-icon">✎</div>
+
+                <span>LEARN • PRACTICE • IMPROVE</span>
+
+            </div>
+
+            <div id="quizArea" class="quiz-area"></div>
+
+        </section>
 
 
-            <!-- Footer -->
-            <footer class="main-footer">
-                <p>© 2026 Elevate Smart Learning Platform</p>
-                <p>Learn at your own pace. Achieve your potential.</p>
-            </footer>
+        <!-- Footer -->
+        <footer class="main-footer">
 
-        </main>
+            <p>© 2026 Elevate Smart Learning Platform</p>
 
-    </div>
+            <p>
+                Learn at your own pace. Achieve your potential.
+            </p>
 
-    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
 
 </body>
 </html>

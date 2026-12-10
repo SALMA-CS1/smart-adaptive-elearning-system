@@ -1,0 +1,333 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ lesson.title }} | Elevate</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .lesson-page {
+            max-width: 1000px;
+            margin: auto;
+            padding: 35px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 25px;
+            color: #4b6cb7;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .lesson-header {
+            background: linear-gradient(135deg, #182848, #4b6cb7);
+            color: white;
+            padding: 35px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+        }
+
+        .lesson-header h1 {
+            font-size: 30px;
+            margin: 0 0 15px;
+        }
+
+        .lesson-header p {
+            color: #e5eaf5;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .lesson-meta {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .meta-item {
+            background: rgba(255,255,255,0.15);
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .content-card,
+        .exercises-section {
+            background: white;
+            border: 1px solid #e8eaf0;
+            border-radius: 16px;
+            padding: 30px;
+            line-height: 1.9;
+            color: #38445c;
+            margin-bottom: 25px;
+        }
+
+        .content-card {
+            min-height: 200px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .content-card h2,
+        .exercises-section h2 {
+            color: #202b45;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .course-info {
+            color: #7b8498;
+            margin-bottom: 20px;
+        }
+
+        .empty-content,
+        .empty-exercises {
+            color: #8a93a5;
+            font-style: italic;
+        }
+
+        .exercise-card {
+            border: 1px solid #e8eaf0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 15px;
+            background: #fafbfe;
+        }
+
+        .exercise-card h3 {
+            color: #202b45;
+            margin: 0 0 8px;
+        }
+
+        .exercise-card p {
+            color: #68748b;
+            margin: 0 0 15px;
+        }
+
+        .exercise-button,
+        .complete-button,
+        .create-button {
+            display: inline-block;
+            background: #4b6cb7;
+            color: white;
+            border: none;
+            padding: 13px 28px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .exercise-button:hover,
+        .complete-button:hover,
+        .create-button:hover {
+            background: #182848;
+        }
+
+        .complete-section,
+        .teacher-section {
+            margin-top: 25px;
+            padding: 25px;
+            background: white;
+            border: 1px solid #e8eaf0;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .flash-message {
+            padding: 13px 18px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            background: #e8f5e9;
+            color: #256029;
+        }
+
+        @media (max-width: 650px) {
+            .lesson-page {
+                padding: 20px;
+            }
+
+            .lesson-header,
+            .content-card,
+            .exercises-section {
+                padding: 22px;
+            }
+
+            .lesson-header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="lesson-page">
+
+        <a href="{{ url_for('view_course', course_id=course.id) }}"
+           class="back-link">
+            ← Back to Course
+        </a>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="flash-message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <!-- LESSON HEADER -->
+
+        <section class="lesson-header">
+
+            <h1>{{ lesson.title }}</h1>
+
+            <p>{{ course.title }}</p>
+
+            <div class="lesson-meta">
+
+                <span class="meta-item">
+                    Lesson {{ lesson.lesson_order }}
+                </span>
+
+                <span class="meta-item">
+                    {{ lesson.learning_level }}
+                </span>
+
+            </div>
+
+        </section>
+
+        <div class="course-info">
+            Course: {{ course.title }}
+        </div>
+
+        <!-- LESSON CONTENT -->
+
+        <article class="content-card">
+
+            <h2>Lesson Content</h2>
+
+            {% if lesson.content %}
+                {{ lesson.content }}
+            {% else %}
+                <p class="empty-content">
+                    No content has been added to this lesson yet.
+                </p>
+            {% endif %}
+
+        </article>
+
+        <!-- STUDENT EXERCISES -->
+
+        {% if current_user.role == "student" %}
+
+            <section class="exercises-section">
+
+                <h2>Practice Exercises</h2>
+
+                <p>
+                    Test your understanding by completing the exercises
+                    created by your teacher.
+                </p>
+
+                {% if exercises %}
+
+                    {% for exercise in exercises %}
+
+                        <div class="exercise-card">
+
+                            <h3>{{ exercise.title }}</h3>
+
+                            {% if exercise.description %}
+                                <p>{{ exercise.description }}</p>
+                            {% else %}
+                                <p>Practice what you learned in this lesson.</p>
+                            {% endif %}
+
+                            <a
+                                href="{{ url_for('take_exercise_route', exercise_id=exercise.id) }}"
+                                class="exercise-button"
+                            >
+                                Start Exercise →
+                            </a>
+
+                        </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <p class="empty-exercises">
+                        No exercises are available for this lesson yet.
+                    </p>
+
+                {% endif %}
+
+            </section>
+
+        {% endif %}
+
+        <!-- TEACHER SECTION -->
+
+        {% if current_user.role in ["teacher", "admin"] %}
+
+            <section class="teacher-section">
+
+                <h3>Lesson Assessment</h3>
+
+                <p>
+                    Create an exercise to test students' understanding.
+                </p>
+
+                <a
+                    href="{{ url_for('create_exercise_route', lesson_id=lesson.id) }}"
+                    class="create-button"
+                >
+                    + Create Exercise
+                </a>
+
+            </section>
+
+        {% endif %}
+
+        <!-- COMPLETE LESSON -->
+
+        {% if current_user.role == "student" %}
+
+            <section class="complete-section">
+
+                <h3>Finished this lesson?</h3>
+
+                <p>
+                    Complete this lesson and earn 10 reward points.
+                </p>
+
+                <form method="POST"
+                      action="{{ url_for('complete_dynamic_lesson', lesson_id=lesson.id) }}">
+
+                    <button type="submit" class="complete-button">
+                        Mark as Completed
+                    </button>
+
+                </form>
+
+            </section>
+
+        {% endif %}
+
+    </main>
+
+</body>
+</html>

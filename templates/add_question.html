@@ -1,0 +1,298 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Question | Elevate</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body {
+            background: #f5f6fc;
+            font-family: Arial, sans-serif;
+        }
+
+        .page-content {
+            max-width: 850px;
+            margin: 45px auto;
+            padding: 30px;
+        }
+
+        .page-header {
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            color: #24243a;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            color: #777;
+            margin: 5px 0;
+        }
+
+        .question-form {
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+        }
+
+        .question-form label {
+            display: block;
+            margin: 20px 0 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .question-form input,
+        .question-form textarea,
+        .question-form select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+
+        .question-form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .question-form input:focus,
+        .question-form textarea:focus,
+        .question-form select:focus {
+            outline: none;
+            border-color: #5b4bdb;
+        }
+
+        .primary-btn {
+            margin-top: 28px;
+            padding: 14px 24px;
+            border: none;
+            border-radius: 9px;
+            background: #5b4bdb;
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .primary-btn:hover {
+            background: #4838c4;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 22px;
+            color: #5b4bdb;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="page-content">
+
+        <div class="page-header">
+            <h1>Add Assessment Question</h1>
+
+            <p>
+                Exercise: {{ exercise.title }}
+            </p>
+
+            <p>
+                Lesson: {{ lesson.title }}
+            </p>
+        </div>
+
+        <form class="question-form" method="POST">
+
+            <!-- Question -->
+            <label for="question_text">
+                Question
+            </label>
+
+            <textarea
+                id="question_text"
+                name="question_text"
+                placeholder="Write your question here..."
+                required></textarea>
+
+
+            <!-- Option A -->
+            <label for="option_a">
+                Option A
+            </label>
+
+            <input
+                type="text"
+                id="option_a"
+                name="option_a"
+                placeholder="Enter option A"
+                required>
+
+
+            <!-- Option B -->
+            <label for="option_b">
+                Option B
+            </label>
+
+            <input
+                type="text"
+                id="option_b"
+                name="option_b"
+                placeholder="Enter option B"
+                required>
+
+
+            <!-- Option C -->
+            <label for="option_c">
+                Option C
+            </label>
+
+            <input
+                type="text"
+                id="option_c"
+                name="option_c"
+                placeholder="Enter option C"
+                required>
+
+
+            <!-- Option D -->
+            <label for="option_d">
+                Option D
+            </label>
+
+            <input
+                type="text"
+                id="option_d"
+                name="option_d"
+                placeholder="Enter option D"
+                required>
+
+
+            <!-- Correct Answer -->
+            <label for="correct_answer">
+                Correct Answer
+            </label>
+
+            <select
+                id="correct_answer"
+                name="correct_answer"
+                required>
+
+                <option value="">
+                    Select the correct answer
+                </option>
+
+                <option value="" disabled>
+                    Option A
+                </option>
+
+                <option value="" disabled>
+                    Option B
+                </option>
+
+                <option value="" disabled>
+                    Option C
+                </option>
+
+                <option value="" disabled>
+                    Option D
+                </option>
+
+            </select>
+
+
+            <!-- Submit -->
+            <button type="submit" class="primary-btn">
+                Save Question
+            </button>
+
+        </form>
+
+        <a
+            class="back-link"
+            href="{{ url_for('view_lesson', lesson_id=lesson.id) }}">
+
+            ← Back to Lesson
+
+        </a>
+
+    </main>
+
+
+    <script>
+
+        const optionInputs = [
+            document.getElementById("option_a"),
+            document.getElementById("option_b"),
+            document.getElementById("option_c"),
+            document.getElementById("option_d")
+        ];
+
+        const correctSelect =
+            document.getElementById("correct_answer");
+
+
+        function updateCorrectAnswers() {
+
+            optionInputs.forEach((input, index) => {
+
+                const option = correctSelect.options[index + 1];
+
+                const optionName =
+                    ["A", "B", "C", "D"][index];
+
+                const optionValue = input.value.trim();
+
+                option.value = optionValue;
+
+                option.textContent = optionValue
+                    ? optionName + ": " + optionValue
+                    : "Option " + optionName;
+
+                option.disabled = !optionValue;
+
+            });
+
+            if (
+                correctSelect.value &&
+                !optionInputs.some(
+                    input => input.value.trim() === correctSelect.value
+                )
+            ) {
+                correctSelect.value = "";
+            }
+        }
+
+
+        optionInputs.forEach(input => {
+
+            input.addEventListener(
+                "input",
+                updateCorrectAnswers
+            );
+
+        });
+
+    </script>
+
+</body>
+</html>
+

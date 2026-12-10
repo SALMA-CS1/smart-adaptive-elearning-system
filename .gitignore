@@ -1,6 +1,13 @@
-elearning.db
+
 __pycache__/
 *.py[cod]
+
 .venv/
 venv/
 .env
+
+*.db
+*.sqlite
+*.sqlite3
+
+sql.py

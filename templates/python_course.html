@@ -1,156 +1,223 @@
 
+
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Python Programming | Elevate</title>
+
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}">
 </head>
+
 <body>
 
-    <main class="main-content">
-        <header class="topbar">
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <p class="breadcrumb">Learning Space / Python</p>
+            <h2>Python Programming</h2>
+        </div>
+
+        <a href="/" class="course-button">Back to Dashboard</a>
+    </header>
+
+    <section class="welcome-section">
+        <div class="welcome-content">
+            <span class="welcome-tag">PYTHON LEARNING MODULE</span>
+
+            <h1>Master Python<br>Step by Step.</h1>
+
+            <p>
+                Learn programming fundamentals through
+                explanations, examples, and practice.
+            </p>
+        </div>
+    </section>
+
+    <section class="content-section">
+
+        <div class="section-heading">
             <div>
-                <p class="breadcrumb">Learning Space / Python</p>
-                <h2>Python Programming</h2>
+                <span class="section-tag">PYTHON COURSE</span>
+                <h2>Python Fundamentals</h2>
+                <p>Learn Python step by step through practical exercises.</p>
             </div>
-            <a href="/" class="course-button">Back to Dashboard</a>
-        </header>
+        </div>
 
-        <section class="welcome-section">
-            <div class="welcome-content">
-                <span class="welcome-tag">PYTHON LEARNING MODULE</span>
-                <h1>Master Python<br>Step by Step.</h1>
+        <!-- STUDENT SELECTION -->
+
+        <div class="course-card">
+            <div class="course-info">
+
+                <h3>Select Student</h3>
+
                 <p>
-                    Learn programming fundamentals through
-                    explanations, examples, and practice.
+                    Select the student who is taking this Python course.
+                    Their progress and rewards will be saved separately.
                 </p>
+
+                <form method="GET" action="{{ url_for('python_course') }}">
+
+                    <label for="studentSelect">Choose a student:</label>
+
+                    <select name="student_id"
+                            id="studentSelect"
+                            required
+                            onchange="this.form.submit()">
+
+                        <option value="">-- Select Student --</option>
+
+                        {% for student in students %}
+                            <option value="{{ student[0] }}"
+                                {% if request.args.get('student_id')|int == student[0] %}selected{% endif %}>
+                                {{ student[1] }}
+                            </option>
+                        {% endfor %}
+
+                    </select>
+
+                </form>
+
+                {% if request.args.get('student_id')|int %}
+                    <p style="color: #249b70;">
+                        Student selected. You can now complete the lessons.
+                    </p>
+                {% else %}
+                    <p style="color: #dc5353;">
+                        Please select a student before starting the lessons.
+                    </p>
+                {% endif %}
+
             </div>
-        </section>
+        </div>
 
-        <section class="content-section">
-            <div class="section-heading">
-                <div>
-                    <span class="section-tag">LESSON 01</span>
-                    <h2>Introduction to Python</h2>
-                    <p>Understand the basics of Python programming.</p>
-                </div>
-            </div>
+        <article class="course-card">
 
-            <article class="course-card">
-                <div class="course-info">
-                    <h3>What is Python?</h3>
-                    <p>
-                        Python is a high-level programming language
-                        used to develop applications, websites,
-                        automation tools, and data science projects.
-                    </p>
+            <div class="course-info">
 
-                    <h3>1. Printing Output</h3>
-                    <p>
-                        The print() function displays information
-                        on the screen.
-                    </p>
+                <!-- LESSON 01 -->
 
-                    <pre><code>print("Hello, World!")</code></pre>
+                <span class="section-tag">LESSON 01</span>
 
-                    <h3>2. Variables</h3>
-                    <p>
-                        Variables store information that can be
-                        used later in a program.
-                    </p>
+                <h2>Introduction to Python</h2>
 
-                    <pre><code>student_name = "Alice"
+                <p>
+                    Understand the basics of Python programming.
+                </p>
+
+                <h3>1. What is Python?</h3>
+
+                <p>
+                    Python is a high-level programming language
+                    used to develop applications, websites,
+                    automation tools, and data science projects.
+                </p>
+
+                <h3>2. Printing Output</h3>
+
+                <p>
+                    The print() function displays information
+                    on the screen.
+                </p>
+
+                <pre><code>print("Hello, World!")</code></pre>
+
+                <h3>3. Variables</h3>
+
+                <p>
+                    Variables store information that can be
+                    used later in a program.
+                </p>
+
+                <pre><code>student_name = "Alice"
 age = 20
 
 print(student_name)
 print(age)</code></pre>
 
-                    <h3>3. Data Types</h3>
-                    <p>Python supports several basic data types:</p>
+                <h3>4. Data Types</h3>
 
-                    <ul>
-                        <li>String: text values</li>
-                        <li>Integer: whole numbers</li>
-                        <li>Float: decimal numbers</li>
-                        <li>Boolean: True or False</li>
-                    </ul>
+                <p>Python supports several basic data types:</p>
 
-                    <pre><code>name = "Alice"
+                <ul>
+                    <li>String: text values</li>
+                    <li>Integer: whole numbers</li>
+                    <li>Float: decimal numbers</li>
+                    <li>Boolean: True or False</li>
+                </ul>
+
+                <pre><code>name = "Alice"
 age = 20
 grade = 15.5
 is_student = True</code></pre>
 
-                    <h3>4. Your First Practice</h3>
-                    <p>
-                        Write a Python instruction that displays
-                        your name on the screen.
-                    </p>
+                <h3>5. Practice Exercise</h3>
 
-                    <p>
-                        <strong>Example:</strong>
-                    </p>
+                <p>
+                    Which Python function is used to display output?
+                </p>
 
-                    <pre><code>print("My name is Alice")</code></pre>
+                <div class="course-card" style="margin-top: 20px;">
+                    <div class="course-info">
 
-<div class="course-card" style="margin-top: 25px;">
-    <div class="course-info">
-        <span class="section-tag">INTERACTIVE KNOWLEDGE CHECK</span>
-        <h3>Test Your Python Knowledge</h3>
+                        <button type="button"
+                                onclick="checkPythonAnswer('A')">
+                            A. input()
+                        </button>
 
-        <p>Which Python function is used to display output?</p>
+                        <button type="button"
+                                onclick="checkPythonAnswer('B')">
+                            B. print()
+                        </button>
 
-        <div>
-            <button type="button" onclick="checkPythonAnswer('A')">
-                A. input()
-            </button>
+                        <button type="button"
+                                onclick="checkPythonAnswer('C')">
+                            C. display()
+                        </button>
 
-            <button type="button" onclick="checkPythonAnswer('B')">
-                B. print()
-            </button>
+                        <p id="pythonQuizFeedback"></p>
 
-            <button type="button" onclick="checkPythonAnswer('C')">
-                C. display()
-            </button>
-        </div>
+                    </div>
+                </div>
 
-        <p id="pythonQuizFeedback"></p>
-    </div>
-</div>
+                <form method="POST"
+                      action="{{ url_for('complete_lesson', lesson_name='Lesson 01') }}">
 
-<script>
-function checkPythonAnswer(answer) {
-    const feedback = document.getElementById("pythonQuizFeedback");
+                    <input type="hidden"
+                           name="student_id"
+                           value="{{ request.args.get('student_id')|int }}">
 
-    if (answer === "B") {
-        feedback.textContent = "Correct! print() displays output in Python.";
-        feedback.style.color = "#249b70";
-    } else {
-        feedback.textContent = "Not quite. The correct answer is B. print().";
-        feedback.style.color = "#dc5353";
-    }
-}
-</script>
-<form method="POST" action="{{ url_for('complete_lesson', lesson_name='Lesson 01') }}">
-    <button type="submit" class="course-button">
-        Mark as Completed
-    </button>
-</form>
+                    <button type="submit"
+                            class="course-button"
+                            id="completeLesson1"
+                            disabled>
+                        Mark as Completed
+                    </button>
 
-<hr style="margin: 30px 0;">
+                </form>
 
-<span class="section-tag">LESSON 02</span>
-<h2>Python Operators and Conditions</h2>
+                <hr style="margin: 30px 0;">
 
-<h3>1. Arithmetic Operators</h3>
-<p>
-    Arithmetic operators are used to perform mathematical
-    calculations in Python.
-</p>
+                <!-- LESSON 02 -->
 
-<pre><code>a = 10
+                <span class="section-tag">LESSON 02</span>
+
+                <h2>Python Operators and Conditions</h2>
+
+                <h3>1. Arithmetic Operators</h3>
+
+                <p>
+                    Arithmetic operators are used to perform
+                    mathematical calculations in Python.
+                </p>
+
+                <pre><code>a = 10
 b = 5
 
 print(a + b)  # Addition
@@ -158,229 +225,288 @@ print(a - b)  # Subtraction
 print(a * b)  # Multiplication
 print(a / b)  # Division</code></pre>
 
-<h3>2. Comparison Operators</h3>
-<p>
-    Comparison operators compare two values and return
-    True or False.
-</p>
+                <h3>2. Comparison Operators</h3>
 
-<pre><code>x = 10
+                <p>
+                    Comparison operators compare two values and return
+                    True or False.
+                </p>
+
+                <pre><code>x = 10
 y = 5
 
 print(x > y)
 print(x == y)
 print(x < y)</code></pre>
 
-<h3>3. If and Else Statements</h3>
-<p>
-    Conditions allow a program to make decisions.
-</p>
+                <h3>3. If and Else Statements</h3>
 
-<pre><code>age = 18
+                <p>
+                    Conditions allow a program to make decisions.
+                </p>
+
+                <pre><code>age = 18
 
 if age >= 18:
     print("Adult")
 else:
     print("Minor")</code></pre>
 
-<h3>4. Practice Exercise</h3>
-<p>
-    What will this Python code display?
-</p>
+                <h3>4. Practice Exercise</h3>
 
-<pre><code>number = 10
+                <p>
+                    What will this Python code display?
+                </p>
+
+                <pre><code>number = 10
 
 if number > 5:
     print("Greater")
 else:
     print("Smaller")</code></pre>
 
-<div id="lesson2Feedback"></div>
+                <p>Enter your answer below:</p>
 
-<button type="button" onclick="checkLesson2()">
-    Check My Answer
-</button>
+                <input type="text"
+                       id="lesson2Answer"
+                       placeholder="Type your answer...">
 
-<script>
-function checkLesson2() {
-    document.getElementById("lesson2Feedback").textContent =
-        'Correct output: Greater';
-}
-</script>
-<form method="POST" action="{{ url_for('complete_lesson', lesson_name='Lesson 02') }}">
-    <button type="submit" class="course-button">
-        Mark as Completed
-    </button>
-</form>
-<hr style="margin: 30px 0;">
+                <button type="button"
+                        onclick="checkLesson2()">
+                    Check My Answer
+                </button>
 
-<span class="section-tag">LESSON 03</span>
-<h2>Python Loops</h2>
+                <p id="lesson2Feedback"></p>
 
-<h3>1. What are Loops?</h3>
-<p>
-    Loops allow us to execute a block of code repeatedly.
-    Python provides two main types of loops: for and while.
-</p>
+                <form method="POST"
+                      action="{{ url_for('complete_lesson', lesson_name='Lesson 02') }}">
 
-<h3>2. For Loop</h3>
-<p>
-    A for loop repeats code for each item in a sequence.
-</p>
+                    <input type="hidden"
+                           name="student_id"
+                           value="{{ request.args.get('student_id')|int }}">
 
-<pre><code>for number in range(1, 6):
+                    <button type="submit"
+                            class="course-button"
+                            id="completeLesson2"
+                            disabled>
+                        Mark as Completed
+                    </button>
+
+                </form>
+
+                <hr style="margin: 30px 0;">
+
+                <!-- LESSON 03 -->
+
+                <span class="section-tag">LESSON 03</span>
+
+                <h2>Python Loops</h2>
+
+                <h3>1. What are Loops?</h3>
+
+                <p>
+                    Loops allow us to execute a block of code repeatedly.
+                    Python provides two main types of loops: for and while.
+                </p>
+
+                <h3>2. For Loop</h3>
+
+                <p>
+                    A for loop repeats code for each item in a sequence.
+                </p>
+
+                <pre><code>for number in range(1, 6):
     print(number)</code></pre>
 
-<p>Output:</p>
+                <p>Output:</p>
 
-<pre><code>1
+                <pre><code>1
 2
 3
 4
 5</code></pre>
 
-<h3>3. While Loop</h3>
-<p>
-    A while loop repeats code as long as a condition is True.
-</p>
+                <h3>3. While Loop</h3>
 
-<pre><code>counter = 1
+                <p>
+                    A while loop repeats code as long as a condition is True.
+                </p>
+
+                <pre><code>counter = 1
 
 while counter <= 3:
     print(counter)
     counter += 1</code></pre>
 
-<p>Output:</p>
+                <p>Output:</p>
 
-<pre><code>1
+                <pre><code>1
 2
 3</code></pre>
 
-<h3>4. Practice Exercise</h3>
-<p>What will this code display?</p>
+                <h3>4. Practice Exercise</h3>
 
-<pre><code>for x in range(1, 4):
+                <p>What will this code display?</p>
+
+                <pre><code>for x in range(1, 4):
     print(x)</code></pre>
 
-<button type="button" onclick="checkLesson3()">
-    Check My Answer
-</button>
+                <p>Enter your answer below:</p>
 
-<p id="lesson3Feedback"></p>
+                <input type="text"
+                       id="lesson3Answer"
+                       placeholder="Type your answer...">
 
-<script>
-function checkLesson3() {
-    document.getElementById("lesson3Feedback").textContent =
-        "Correct output: 1, 2, 3";
-}
-</script>
-<form method="POST" action="{{ url_for('complete_lesson', lesson_name='Lesson 03') }}">
-    <button type="submit" class="course-button">
-        Mark as Completed
-    </button>
-</form>
-<hr style="margin: 30px 0;">
+                <button type="button"
+                        onclick="checkLesson3()">
+                    Check My Answer
+                </button>
 
-<span class="section-tag">LESSON 04</span>
-<h2>Python Functions</h2>
+                <p id="lesson3Feedback"></p>
 
-<h3>1. What is a Function?</h3>
-<p>
-    A function is a reusable block of code that performs
-    a specific task. In Python, we define functions using
-    the def keyword.
-</p>
+                <form method="POST"
+                      action="{{ url_for('complete_lesson', lesson_name='Lesson 03') }}">
 
-<h3>2. Defining a Function</h3>
+                    <input type="hidden"
+                           name="student_id"
+                           value="{{ request.args.get('student_id')|int }}">
 
-<pre><code>def greet():
+                    <button type="submit"
+                            class="course-button"
+                            id="completeLesson3"
+                            disabled>
+                        Mark as Completed
+                    </button>
+
+                </form>
+
+                <hr style="margin: 30px 0;">
+
+                <!-- LESSON 04 -->
+
+                <span class="section-tag">LESSON 04</span>
+
+                <h2>Python Functions</h2>
+
+                <h3>1. What is a Function?</h3>
+
+                <p>
+                    A function is a reusable block of code that performs
+                    a specific task. In Python, we define functions using
+                    the def keyword.
+                </p>
+
+                <h3>2. Defining a Function</h3>
+
+                <pre><code>def greet():
     print("Hello, welcome to Python!")
 
 greet()</code></pre>
 
-<h3>3. Parameters and Arguments</h3>
-<p>
-    Parameters allow functions to receive information.
-</p>
+                <h3>3. Parameters and Arguments</h3>
 
-<pre><code>def greet(name):
+                <p>
+                    Parameters allow functions to receive information.
+                </p>
+
+                <pre><code>def greet(name):
     print("Hello", name)
 
 greet("Alice")</code></pre>
 
-<h3>4. Return Statement</h3>
-<p>
-    The return statement sends a result back from a function.
-</p>
+                <h3>4. Return Statement</h3>
 
-<pre><code>def add(a, b):
+                <p>
+                    The return statement sends a result back from a function.
+                </p>
+
+                <pre><code>def add(a, b):
     return a + b
 
 result = add(5, 3)
 print(result)</code></pre>
 
-<p>Output:</p>
+                <p>Output:</p>
 
-<pre><code>8</code></pre>
+                <pre><code>8</code></pre>
 
-<h3>5. Practice Exercise</h3>
-<p>What will this function return?</p>
+                <h3>5. Practice Exercise</h3>
 
-<pre><code>def multiply(a, b):
+                <p>What will this code display?</p>
+
+                <pre><code>def multiply(a, b):
     return a * b
 
 print(multiply(4, 3))</code></pre>
 
-<button type="button" onclick="checkLesson4()">
-    Check My Answer
-</button>
+                <p>Enter your answer below:</p>
 
-<p id="lesson4Feedback"></p>
+                <input type="text"
+                       id="lesson4Answer"
+                       placeholder="Type your answer...">
 
-<script>
-function checkLesson4() {
-    document.getElementById("lesson4Feedback").textContent =
-        "Correct output: 12";
-}
-</script>
-<form method="POST" action="{{ url_for('complete_lesson', lesson_name='Lesson 04') }}">
-    <button type="submit" class="course-button">
-        Mark as Completed
-    </button>
-</form>
-<hr style="margin: 30px 0;">
+                <button type="button"
+                        onclick="checkLesson4()">
+                    Check My Answer
+                </button>
 
-<span class="section-tag">LESSON 05</span>
-<h2>Python Collections</h2>
+                <p id="lesson4Feedback"></p>
 
-<h3>1. Lists</h3>
-<p>
-    A list stores multiple items in one variable.
-    Lists are ordered and can be modified.
-</p>
+                <form method="POST"
+                      action="{{ url_for('complete_lesson', lesson_name='Lesson 04') }}">
 
-<pre><code>fruits = ["Apple", "Banana", "Orange"]
+                    <input type="hidden"
+                           name="student_id"
+                           value="{{ request.args.get('student_id')|int }}">
+
+                    <button type="submit"
+                            class="course-button"
+                            id="completeLesson4"
+                            disabled>
+                        Mark as Completed
+                    </button>
+
+                </form>
+
+                <hr style="margin: 30px 0;">
+
+                <!-- LESSON 05 -->
+
+                <span class="section-tag">LESSON 05</span>
+
+                <h2>Python Collections</h2>
+
+                <h3>1. Lists</h3>
+
+                <p>
+                    A list stores multiple items in one variable.
+                    Lists are ordered and can be modified.
+                </p>
+
+                <pre><code>fruits = ["Apple", "Banana", "Orange"]
 
 print(fruits[0])
 fruits.append("Mango")
 print(fruits)</code></pre>
 
-<h3>2. Tuples</h3>
-<p>
-    A tuple stores multiple items, but its elements
-    cannot be changed after creation.
-</p>
+                <h3>2. Tuples</h3>
 
-<pre><code>colors = ("Red", "Green", "Blue")
+                <p>
+                    A tuple stores multiple items, but its elements
+                    cannot be changed after creation.
+                </p>
+
+                <pre><code>colors = ("Red", "Green", "Blue")
 
 print(colors[1])</code></pre>
 
-<h3>3. Dictionaries</h3>
-<p>
-    A dictionary stores information as key-value pairs.
-</p>
+                <h3>3. Dictionaries</h3>
 
-<pre><code>student = {
+                <p>
+                    A dictionary stores information as key-value pairs.
+                </p>
+
+                <pre><code>student = {
     "name": "Alice",
     "age": 20,
     "grade": 15
@@ -388,50 +514,260 @@ print(colors[1])</code></pre>
 
 print(student["name"])</code></pre>
 
-<h3>4. Sets</h3>
-<p>
-    A set stores unique values and does not keep
-    duplicate elements.
-</p>
+                <h3>4. Sets</h3>
 
-<pre><code>numbers = {1, 2, 2, 3, 4}
+                <p>
+                    A set stores unique values and does not keep
+                    duplicate elements.
+                </p>
+
+                <pre><code>numbers = {1, 2, 2, 3, 4}
 
 print(numbers)</code></pre>
 
-<h3>5. Practice Exercise</h3>
-<p>What will this code display?</p>
+                <h3>5. Practice Exercise</h3>
 
-<pre><code>numbers = [10, 20, 30]
+                <p>What will this code display?</p>
+
+                <pre><code>numbers = [10, 20, 30]
 
 print(numbers[1])</code></pre>
 
-<button type="button" onclick="checkLesson5()">
-    Check My Answer
-</button>
+                <p>Enter your answer below:</p>
 
-<p id="lesson5Feedback"></p>
+                <input type="text"
+                       id="lesson5Answer"
+                       placeholder="Type your answer...">
+
+                <button type="button"
+                        onclick="checkLesson5()">
+                    Check My Answer
+                </button>
+
+                <p id="lesson5Feedback"></p>
+
+                <form method="POST"
+                      action="{{ url_for('complete_lesson', lesson_name='Lesson 05') }}">
+
+                    <input type="hidden"
+                           name="student_id"
+                           value="{{ request.args.get('student_id')|int }}">
+
+                    <button type="submit"
+                            class="course-button"
+                            id="completeLesson5"
+                            disabled>
+                        Mark as Completed
+                    </button>
+
+                </form>
+
+                <hr style="margin: 30px 0;">
+
+                <button class="primary-button"
+                        onclick="window.location.href='/'">
+                    Return to Dashboard
+                </button>
+
+            </div>
+
+        </article>
+
+    </section>
+
+</main>
+
+<!-- INTERACTIVE EXERCISES -->
 
 <script>
-function checkLesson5() {
-    document.getElementById("lesson5Feedback").textContent =
-        "Correct output: 20";
+
+const selectedStudentId = {{ request.args.get('student_id')|int|tojson }};
+
+function checkStudentSelected(feedback) {
+
+    if (!selectedStudentId) {
+        feedback.textContent =
+            "Please select a student before completing this lesson.";
+
+        feedback.style.color = "#dc5353";
+
+        return false;
+    }
+
+    return true;
 }
+
+
+function checkPythonAnswer(answer) {
+
+    const feedback = document.getElementById("pythonQuizFeedback");
+    const completeButton = document.getElementById("completeLesson1");
+
+    if (!checkStudentSelected(feedback)) {
+        completeButton.disabled = true;
+        return;
+    }
+
+    if (answer === "B") {
+
+        feedback.textContent =
+            "Correct! print() displays output in Python.";
+
+        feedback.style.color = "#249b70";
+
+        completeButton.disabled = false;
+
+    } else {
+
+        feedback.textContent =
+            "Not quite. Try again!";
+
+        feedback.style.color = "#dc5353";
+
+        completeButton.disabled = true;
+    }
+}
+
+
+function checkLesson2() {
+
+    const answer = document
+        .getElementById("lesson2Answer")
+        .value
+        .trim()
+        .toLowerCase();
+
+    const feedback = document.getElementById("lesson2Feedback");
+    const completeButton = document.getElementById("completeLesson2");
+
+    if (!checkStudentSelected(feedback)) {
+        completeButton.disabled = true;
+        return;
+    }
+
+    if (answer === "greater") {
+
+        feedback.textContent = "Correct! Well done!";
+        feedback.style.color = "#249b70";
+
+        completeButton.disabled = false;
+
+    } else {
+
+        feedback.textContent =
+            "Try again! Check the condition number > 5.";
+
+        feedback.style.color = "#dc5353";
+
+        completeButton.disabled = true;
+    }
+}
+
+
+function checkLesson3() {
+
+    const answer = document
+        .getElementById("lesson3Answer")
+        .value
+        .trim()
+        .replace(/,/g, " ")
+        .replace(/\s+/g, " ");
+
+    const feedback = document.getElementById("lesson3Feedback");
+    const completeButton = document.getElementById("completeLesson3");
+
+    if (!checkStudentSelected(feedback)) {
+        completeButton.disabled = true;
+        return;
+    }
+
+    if (answer === "1 2 3") {
+
+        feedback.textContent = "Correct! Well done!";
+        feedback.style.color = "#249b70";
+
+        completeButton.disabled = false;
+
+    } else {
+
+        feedback.textContent =
+            "Not quite! Try again. What numbers does range(1, 4) generate?";
+
+        feedback.style.color = "#dc5353";
+
+        completeButton.disabled = true;
+    }
+}
+
+
+function checkLesson4() {
+
+    const answer = document
+        .getElementById("lesson4Answer")
+        .value
+        .trim();
+
+    const feedback = document.getElementById("lesson4Feedback");
+    const completeButton = document.getElementById("completeLesson4");
+
+    if (!checkStudentSelected(feedback)) {
+        completeButton.disabled = true;
+        return;
+    }
+
+    if (answer === "12") {
+
+        feedback.textContent = "Correct! Well done!";
+        feedback.style.color = "#249b70";
+
+        completeButton.disabled = false;
+
+    } else {
+
+        feedback.textContent =
+            "Try again! Think about 4 multiplied by 3.";
+
+        feedback.style.color = "#dc5353";
+
+        completeButton.disabled = true;
+    }
+}
+
+
+function checkLesson5() {
+
+    const answer = document
+        .getElementById("lesson5Answer")
+        .value
+        .trim();
+
+    const feedback = document.getElementById("lesson5Feedback");
+    const completeButton = document.getElementById("completeLesson5");
+
+    if (!checkStudentSelected(feedback)) {
+        completeButton.disabled = true;
+        return;
+    }
+
+    if (answer === "20") {
+
+        feedback.textContent = "Correct! Well done!";
+        feedback.style.color = "#249b70";
+
+        completeButton.disabled = false;
+
+    } else {
+
+        feedback.textContent =
+            "Try again! Remember that Python lists start indexing at 0.";
+
+        feedback.style.color = "#dc5353";
+
+        completeButton.disabled = true;
+    }
+}
+
 </script>
-<form method="POST" action="{{ url_for('complete_lesson', lesson_name='Lesson 05') }}">
-    <button type="submit" class="course-button">
-        Mark as Completed
-    </button>
-</form>
-
-
-                    <button class="primary-button"
-                            onclick="window.location.href='/'">
-                        Return to Dashboard
-                    </button>
-                </div>
-            </article>
-        </section>
-    </main>
 
 </body>
 </html>

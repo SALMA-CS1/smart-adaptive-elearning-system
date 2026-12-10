@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Teacher Dashboard | Elevate</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>Elevate</h2>
+                <p>Learning Space</p>
+            </div>
+
+            <nav>
+                <a href="{{ url_for('teacher_dashboard') }}" class="active">
+                    Dashboard
+                </a>
+
+                <a href="{{ url_for('students') }}">
+                    Manage Students
+                </a>
+
+                <a href="{{ url_for('assessment_results') }}">
+                    Assessment Results
+                </a>
+
+                <a href="{{ url_for('learning_progress') }}">
+                    Learning Progress
+                </a>
+
+                <a href="{{ url_for('learning_analytics') }}">
+                    Learning Analytics
+                </a>
+
+                <a href="{{ url_for('python_course') }}">
+                    Python Course
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <form method="POST" action="{{ url_for('logout') }}">
+                    <button type="submit">Logout</button>
+                </form>
+            </div>
+
+        </aside>
+
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div>
+                    <h1>Teacher Dashboard</h1>
+                    <p>Welcome back, {{ current_user.full_name }}</p>
+                </div>
+
+                <div class="user-info">
+                    <span>{{ current_user.full_name }}</span>
+                    <span>Teacher</span>
+                </div>
+
+            </header>
+
+
+            <section class="dashboard-content">
+
+                <div class="welcome-section">
+                    <h2>Welcome to Elevate</h2>
+
+                    <p>
+                        Monitor student learning activity,
+                        review assessment results and track progress.
+                    </p>
+                </div>
+
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <h3>Total Students</h3>
+
+                        <p class="stat-number">
+                            {{ student_count }}
+                        </p>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <h3>Total Assessments</h3>
+
+                        <p class="stat-number">
+                            {{ assessment_count }}
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <section class="recent-students">
+
+                    <div class="section-header">
+                        <h2>Recent Students</h2>
+
+                        <a href="{{ url_for('students') }}">
+                            View All
+                        </a>
+                    </div>
+
+
+                    {% if recent_students %}
+
+                        <div class="table-container">
+
+                            <table>
+
+                                <thead>
+                                    <tr>
+                                        <th>Student ID</th>
+                                        <th>Student Name</th>
+                                        <th>Learning Level</th>
+                                    </tr>
+                                </thead>
+
+
+                                <tbody>
+
+                                    {% for student in recent_students %}
+
+                                        <tr>
+                                            <td>{{ student.id }}</td>
+
+                                            <td>
+                                                {{ student.student_name }}
+                                            </td>
+
+                                            <td>
+                                                {{ student.learning_level }}
+                                            </td>
+                                        </tr>
+
+                                    {% endfor %}
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    {% else %}
+
+                        <p>No students available yet.</p>
+
+                    {% endif %}
+
+                </section>
+
+
+                <section class="quick-actions">
+
+                    <h2>Quick Actions</h2>
+
+                    <div class="action-grid">
+
+                        <a href="{{ url_for('students') }}">
+                            Manage Students
+                        </a>
+
+                        <a href="{{ url_for('assessment_results') }}">
+                            View Assessments
+                        </a>
+
+                        <a href="{{ url_for('learning_analytics') }}">
+                            View Analytics
+                        </a>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

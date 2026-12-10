@@ -1,13 +1,52 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Learning Progress | Elevate</title>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .progress-bar {
+            width: 100%;
+            height: 16px;
+            background: #e8e8f2;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #6254d9, #9587f5);
+            border-radius: 20px;
+            transition: width 0.4s ease;
+        }
+
+        .progress-message {
+            padding: 18px;
+            background: #f5f4ff;
+            border-radius: 12px;
+            margin-top: 20px;
+            color: #38445c;
+        }
+
+        .student-select {
+            width: 100%;
+            max-width: 400px;
+            padding: 14px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            font-size: 15px;
+        }
+    </style>
 </head>
 
 <body>
@@ -25,9 +64,70 @@
         </a>
     </header>
 
+
+    {% if students is defined and students %}
+
+    <section class="content-section">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-tag">STUDENT PROFILE</span>
+                <h2>Select Student</h2>
+                <p>Choose a student to view their individual learning progress.</p>
+            </div>
+        </div>
+
+        <div class="course-card">
+
+            <div class="course-info">
+
+                <form method="GET" action="{{ url_for('learning_progress') }}">
+
+                    <label for="studentSelect">
+                        Select Student:
+                    </label>
+
+                    <select
+                        name="student_id"
+                        id="studentSelect"
+                        class="student-select"
+                        required
+                        onchange="this.form.submit()"
+                    >
+
+                        {% for student in students %}
+
+                            <option
+                                value="{{ student[0] }}"
+                                {% if student[0] == student_id %}selected{% endif %}
+                            >
+                                {{ student[1] }}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </form>
+
+                <p>Showing progress for the selected student.</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+
     <section class="welcome-section">
+
         <div class="welcome-content">
-            <span class="welcome-tag">YOUR LEARNING JOURNEY</span>
+
+            <span class="welcome-tag">
+                YOUR LEARNING JOURNEY
+            </span>
 
             <h1>Track Your<br>Progress.</h1>
 
@@ -35,63 +135,89 @@
                 Monitor your completed lessons and keep
                 moving towards your learning goals.
             </p>
+
         </div>
+
     </section>
+
 
     <section class="stats-grid">
 
         <div class="stat-card">
+
             <div class="stat-icon purple">✓</div>
+
             <p>Completed Lessons</p>
+
             <h2>{{ completed }}</h2>
+
             <span>Lessons completed</span>
+
         </div>
 
+
         <div class="stat-card">
+
             <div class="stat-icon blue">▣</div>
+
             <p>Total Lessons</p>
+
             <h2>{{ total }}</h2>
-            <span>Available Python lessons</span>
+
+            <span>Available lessons</span>
+
         </div>
 
+
         <div class="stat-card">
+
             <div class="stat-icon orange">↗</div>
+
             <p>Overall Progress</p>
+
             <h2>{{ "%.0f"|format(progress) }}%</h2>
+
             <span>Your learning achievement</span>
+
         </div>
 
     </section>
 
+
     <section class="content-section">
 
         <div class="section-heading">
+
             <div>
-                <span class="section-tag">COURSE OVERVIEW</span>
-                <h2>Python Learning Progress</h2>
-                <p>Follow your progress through the five lessons.</p>
+
+                <span class="section-tag">
+                    LEARNING OVERVIEW
+                </span>
+
+                <h2>Your Learning Progress</h2>
+
+                <p>
+                    Track your progress across all available courses and lessons.
+                </p>
+
             </div>
+
         </div>
 
+
         <div class="course-card">
+
             <div class="course-info">
 
-                <h3>Course Completion</h3>
+                <h3>Overall Course Completion</h3>
 
-                <div style="
-                    width: 100%;
-                    height: 16px;
-                    background: #e8e8f2;
-                    border-radius: 20px;
-                    overflow: hidden;
-                    margin: 20px 0;
-                ">
-                    <div style="
-                        width: {{ progress }}%;
-                        height: 100%;
-                        background: linear-gradient(90deg, #6254d9, #9587f5);
-                        border-radius: 20px;
-                    "></div>
+                <div class="progress-bar">
+
+                    <div
+                        class="progress-fill"
+                        style="width: {{ progress }}%;"
+                    ></div>
+
                 </div>
 
                 <p>
@@ -99,28 +225,63 @@
                     out of {{ total }} lessons.
                 </p>
 
-                <h3>Keep Learning!</h3>
 
-                <p>
-                    Continue studying and completing lessons
-                    to improve your learning progress.
-                </p>
+                <div class="progress-message">
 
-                <a href="/python_course" class="course-button">
-                    Continue Python Course →
+                    {% if total == 0 %}
+
+                        <h3>Start Your Learning Journey!</h3>
+
+                        <p>
+                            No lessons are available yet.
+                            Explore your courses to get started.
+                        </p>
+
+                    {% elif completed == total %}
+
+                        <h3>Congratulations!</h3>
+
+                        <p>
+                            You have completed all available lessons.
+                            Keep exploring and learning!
+                        </p>
+
+                    {% else %}
+
+                        <h3>Keep Learning!</h3>
+
+                        <p>
+                            Every completed lesson brings you closer
+                            to your learning goals.
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+
+                <a href="{{ url_for('courses') }}"
+                   class="course-button">
+                    Explore Courses →
                 </a>
 
             </div>
+
         </div>
 
     </section>
 
+
     <footer class="main-footer">
+
         <p>© 2026 Elevate Smart Learning Platform</p>
+
         <p>Learn at your own pace. Achieve your potential.</p>
+
     </footer>
 
 </main>
 
 </body>
 </html>
+

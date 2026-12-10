@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quiz Result | Elevate</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            color: #20243a;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 50px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+        }
+
+        h1 {
+            color: #635bdb;
+        }
+
+        .score {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 25px 0;
+        }
+
+        .details {
+            line-height: 2;
+            color: #626980;
+        }
+
+        .level {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #eeedff;
+            color: #635bdb;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 13px 25px;
+            background: #635bdb;
+            color: white;
+            text-decoration: none;
+            border-radius: 9px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Quiz Completed!</h1>
+
+    <h2>{{ exercise.title }}</h2>
+
+    <div class="score">
+        {{ percentage }}%
+    </div>
+
+    <div class="details">
+        <p>
+            Correct Answers:
+            <strong>{{ correct_count }} / {{ total_questions }}</strong>
+        </p>
+
+        <p>
+            Assessment Score:
+            <strong>{{ score }} / 5</strong>
+        </p>
+
+        <p>Learning Level:</p>
+
+        <span class="level">
+            {{ learning_level }}
+        </span>
+    </div>
+
+    <a href="{{ url_for('home') }}">
+        Back to Learning Space
+    </a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Elevate | My Courses</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .courses-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+        }
+
+        .course-card {
+            background: var(--card-bg, #ffffff);
+            border: 1px solid var(--border-color, #e8eaf0);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+        }
+
+        .course-card h3 {
+            margin-top: 0;
+            margin-bottom: 12px;
+        }
+
+        .course-description {
+            color: var(--text-secondary, #777);
+            line-height: 1.6;
+            min-height: 48px;
+        }
+
+        .course-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 22px;
+        }
+
+        .course-actions a,
+        .primary-action {
+            display: inline-block;
+            padding: 10px 16px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .primary-action {
+            background: #635bff;
+            color: white;
+        }
+
+        .secondary-action {
+            background: #f0efff;
+            color: #635bff;
+        }
+
+        .empty-state {
+            padding: 50px 20px;
+            text-align: center;
+            background: var(--card-bg, #ffffff);
+            border: 1px dashed #c9c9d8;
+            border-radius: 16px;
+        }
+
+        .flash-message {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            background: #e8f7ed;
+            color: #237a42;
+        }
+
+        @media (max-width: 600px) {
+            .courses-header {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>Elevate</h2>
+            <p>Learning Space</p>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="{{ url_for('teacher_dashboard') }}">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('students') }}">
+                Students
+            </a>
+
+            <a href="{{ url_for('assessment_results') }}">
+                Assessment Results
+            </a>
+
+            <a href="{{ url_for('courses') }}" class="active">
+                Courses
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <form action="{{ url_for('logout') }}" method="POST">
+                <button type="submit">Logout</button>
+            </form>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="courses-header">
+
+            <div>
+                <h1>My Courses</h1>
+                <p>Manage your learning content and lessons.</p>
+            </div>
+
+            {% if current_user.role == "teacher" %}
+            <a href="{{ url_for('add_course') }}"
+               class="primary-action">
+                + Create Course
+            </a>
+            {% endif %}
+
+        </header>
+
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="flash-message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+
+        <!-- Courses -->
+        {% if courses %}
+
+            <div class="courses-grid">
+
+                {% for course in courses %}
+
+                    <article class="course-card">
+
+                        <h3>{{ course["title"] }}</h3>
+
+                        <p class="course-description">
+                            {{ course["description"] or "No description provided." }}
+                        </p>
+
+                        <div class="course-actions">
+
+                            <a class="secondary-action"
+                               href="{{ url_for('manage_lessons', course_id=course['id']) }}">
+                                Manage Lessons
+                            </a>
+
+                            <a class="primary-action"
+                               href="{{ url_for('view_course', course_id=course['id']) }}">
+                                View Course
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-state">
+
+                <h2>No Courses Yet</h2>
+
+                <p>
+                    Create your first course to start organizing
+                    your learning materials.
+                </p>
+
+                {% if current_user.role == "teacher" %}
+                <a href="{{ url_for('add_course') }}"
+                   class="primary-action">
+                    Create Your First Course
+                </a>
+                {% endif %}
+
+            </div>
+
+        {% endif %}
+
+    </main>
+
+</div>
+
+</body>
+</html>
